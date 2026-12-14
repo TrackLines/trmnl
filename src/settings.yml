@@ -7,7 +7,7 @@ polling_verb: get
 framework_version: latest
 serverless_language: ''
 refresh_interval_floor: ''
-polling_url: https://api.tracklin.es/api/search?assignee=me&status=open&limit=12
+polling_url: https://api.tracklin.es/api/search?assignee=me&status=open&limit=13
 polling_headers: Authorization=Bearer {{ api_key }}
 polling_body: ''
 id: 511430
