@@ -2,7 +2,7 @@
 <div class="item">
   <div class="meta"></div>
   <div class="content">
-    <span class="title title--small">{% if t.key %}{{ t.key }} {% endif %}{{ t.title | truncate: title_len }}</span>
+    <span class="title title--small" data-clamp="1">{% if t.key %}{{ t.key }} {% endif %}{{ t.title | truncate: title_len }}</span>
     {% if detail %}<span class="description">{{ t.project_name }}{% if t.board_name %} · {{ t.board_name }}{% endif %}</span>{% endif %}
     <div class="flex gap--small">
       <span class="label label--small label--underline">{{ t.column_name | default: "Backlog" }}</span>
@@ -15,15 +15,18 @@
 
 {% template tickets %}
 <div class="layout layout--col layout--top gap--small">
-  {% if data.size == 0 %}
-    <span class="title">Nothing assigned to you</span>
-  {% else %}
+  {% comment %}A good poll is a list of tickets. A bad key answers text ("unauthorized"), other errors {"error": …}, a failed fetch nothing: none of those is a list.{% endcomment %}
+  {% if data.first.id %}
     {% for t in data limit: max %}{% render "ticket", t: t, title_len: title_len, detail: detail %}{% endfor %}
+  {% elsif data.size == 0 %}
+    <span class="title">No open tickets assigned to you</span>
+  {% else %}
+    <span class="title">Couldn't load tickets, check the API key</span>
   {% endif %}
 </div>
 <div class="title_bar">
   <img class="image" src="https://tracklin.es/logo-tile.png" />
   <span class="title">My work</span>
-  <span class="instance">{% if data.size > max %}{{ max }} of {{ data.size }}{% if data.size == 12 %}+{% endif %}{% else %}{{ data.size }} open{% endif %}</span>
+  {% if data.first.id or data.size == 0 %}<span class="instance">{% if data.size > max %}{{ max }} of {{ data.size }}{% if data.size == 13 %}+{% endif %}{% else %}{{ data.size }} open{% endif %}</span>{% endif %}
 </div>
 {% endtemplate %}
